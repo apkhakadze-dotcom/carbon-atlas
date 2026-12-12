@@ -1,0 +1,1094 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CARBON ATLAS — The Carbon Footprint</title>
+<meta name="description" content="An interactive visual exploration of global CO2 emissions, country rankings and historical trends.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #fff7ed;
+  --paper: #fffaf3;
+  --dark: #321b17;
+  --brown: #702719;
+  --red: #a30000;
+  --orange: #e34a33;
+  --light-orange: #fcae6b;
+  --pale-orange: #ffe0bd;
+  --line: #e8cbb5;
+  --muted: #795e51;
+  --shadow: 0 15px 40px rgba(90,43,20,.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1400px, 94%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  height: 88px;
+  background: rgba(255,247,237,.97);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(14px);
+}
+
+nav {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 25px;
+}
+
+.logo {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(23px,2.3vw,32px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.logo-mark {
+  color: var(--orange);
+  margin-right: 5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px,3vw,43px);
+}
+
+.nav-links a {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(15px,1.4vw,19px);
+  font-weight: 600;
+  white-space: nowrap;
+  position: relative;
+  transition: color .25s;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  left: 0;
+  bottom: -11px;
+  background: var(--orange);
+  transition: width .25s;
+}
+
+.nav-links a:hover {
+  color: var(--orange);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-spacer {
+  width: 100%;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg,
+      rgba(255,247,237,.99) 0%,
+      rgba(255,247,237,.96) 30%,
+      rgba(255,247,237,.67) 48%,
+      rgba(255,247,237,.02) 100%),
+    url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=2000&q=90")
+    center 48% / cover;
+}
+
+.hero-content {
+  width: 58%;
+  padding: 85px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: var(--pale-orange);
+  color: var(--brown);
+  padding: 9px 17px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 24px;
+}
+
+h1,h2,h3 {
+  font-family: "Playfair Display",serif;
+  line-height: 1.12;
+}
+
+h1 {
+  font-size: clamp(55px,7.5vw,100px);
+  letter-spacing: -4px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.hero-subtitle {
+  font-family: "Playfair Display",serif;
+  font-style: italic;
+  font-size: clamp(20px,2.3vw,28px);
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  max-width: 520px;
+  color: #533c32;
+  font-size: 17px;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  padding: 15px 28px;
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 7px 18px rgba(227,74,51,.18);
+  transition: .25s;
+}
+
+.button:hover {
+  background: var(--red);
+  transform: translateY(-3px);
+}
+
+/* STATISTICS */
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.number-card {
+  padding: 10px 25px;
+  border-right: 1px solid var(--line);
+}
+
+.number-card:last-child {
+  border-right: none;
+}
+
+.number-card strong {
+  display: block;
+  font-family: "Playfair Display",serif;
+  color: var(--orange);
+  font-size: clamp(36px,4vw,53px);
+  line-height: 1.2;
+}
+
+.number-card span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  padding: 85px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+  font-size: clamp(35px,4vw,53px);
+  margin-bottom: 18px;
+  letter-spacing: -1.5px;
+}
+
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 4px;
+  background: var(--orange);
+  margin-top: 19px;
+  border-radius: 3px;
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 540px;
+  margin-bottom: 20px;
+}
+
+.small-label {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+/* PHOTO STYLE */
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  background: var(--pale-orange);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .65s ease;
+}
+
+.photo-frame:hover img {
+  transform: scale(1.04);
+}
+
+.image-caption {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  right: 20px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0,0,0,.7);
+}
+
+/* FLOURISH CHARTS */
+
+.chart-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.chart-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(90,43,20,.13);
+}
+
+.flourish-embed {
+  width: 100%;
+  min-height: 400px;
+}
+
+.flourish-embed iframe {
+  width: 100% !important;
+  border: none !important;
+}
+
+.chart-credit {
+  display: block;
+  text-align: right;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 8px 4px 0;
+}
+
+.chart-credit a {
+  text-decoration: underline;
+}
+
+/* GLOBAL MAP */
+
+.map-layout {
+  display: grid;
+  grid-template-columns: .75fr 1.65fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.map-photo {
+  height: 210px;
+  border-radius: 12px;
+  margin-top: 25px;
+}
+
+/* TOP 10 EMITTERS */
+
+.emitters-layout {
+  display: grid;
+  grid-template-columns: 1.05fr .9fr 1.45fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.emitter-photo {
+  height: 500px;
+  width: 100%;
+  object-position: center;
+}
+
+.emitters-text {
+  padding: 10px 0;
+}
+
+/* HISTORICAL TRENDS */
+
+.trend-layout {
+  display: grid;
+  grid-template-columns: .85fr 1.45fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.trend-photo {
+  height: 500px;
+  width: 100%;
+  object-position: center;
+}
+
+/* DECORATIVE LANDSCAPE */
+
+.landscape-strip {
+  height: 190px;
+  background:
+    linear-gradient(0deg,rgba(70,32,22,.25),rgba(70,32,22,.02)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85")
+    center 52% / cover;
+}
+
+/* KEY INSIGHTS */
+
+.insight {
+  background: #54251b;
+  color: var(--cream);
+  padding: 70px 0;
+}
+
+.insight .section-heading {
+  color: white;
+}
+
+.insight .section-heading::after {
+  background: var(--light-orange);
+}
+
+.insight .section-description {
+  color: #ead3c3;
+}
+
+.insight-header {
+  margin-bottom: 32px;
+}
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.insight-card {
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 11px;
+  background: rgba(255,255,255,.05);
+  transition: .25s;
+}
+
+.insight-card:hover {
+  background: rgba(255,255,255,.11);
+  transform: translateY(-5px);
+}
+
+.insight-number {
+  color: var(--light-orange);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.insight-card h3 {
+  color: #ffb078;
+  font-size: 25px;
+  margin-bottom: 13px;
+}
+
+.insight-card p {
+  color: #f0ddd0;
+  font-size: 15px;
+}
+
+/* SOURCES */
+
+.sources {
+  padding: 80px 0;
+}
+
+.source-box {
+  background: #fff0df;
+  border-left: 5px solid var(--orange);
+  padding: 32px;
+  border-radius: 7px;
+  margin-top: 28px;
+  box-shadow: 0 8px 25px rgba(90,43,20,.04);
+}
+
+.source-box p {
+  font-size: 15px;
+  margin-bottom: 13px;
+}
+
+.source-box p:last-child {
+  margin-bottom: 0;
+}
+
+.source-box a {
+  color: var(--brown);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+  background: #321b17;
+  color: #fff2e6;
+  padding: 40px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  font-family: "Playfair Display",serif;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.footer-content p {
+  font-size: 13px;
+  color: #e4c9b6;
+}
+
+.back-top {
+  display: inline-block;
+  margin-top: 12px;
+  color: #ffb078;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  nav {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+    padding: 12px 0;
+  }
+
+  header {
+    height: auto;
+    min-height: 95px;
+  }
+
+  .nav-links {
+    gap: 23px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 15px;
+  }
+
+  .nav-spacer {
+    display: none;
+  }
+
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .emitters-layout {
+    grid-template-columns: .9fr 1.1fr;
+  }
+
+  .emitters-layout .chart-card {
+    grid-column: 1 / -1;
+  }
+
+  .emitter-photo {
+    height: 400px;
+  }
+
+  .trend-layout {
+    grid-template-columns: 1fr 1.5fr;
+  }
+
+  .trend-photo {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .container {
+    width: 92%;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .nav-links {
+    gap: 10px 17px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: 520px;
+    background:
+      linear-gradient(90deg,rgba(255,247,237,.97),rgba(255,247,237,.72)),
+      url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1000&q=85")
+      center / cover;
+  }
+
+  .hero-content {
+    width: 100%;
+    padding: 65px 0;
+  }
+
+  h1 {
+    font-size: 53px;
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .numbers {
+    grid-template-columns: 1fr;
+    padding: 15px 0;
+  }
+
+  .number-card {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 18px;
+  }
+
+  .number-card:last-child {
+    border-bottom: none;
+  }
+
+  .section {
+    padding: 55px 0;
+  }
+
+  .section-heading {
+    font-size: 37px;
+  }
+
+  .map-layout,
+  .emitters-layout,
+  .trend-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .emitters-layout .chart-card {
+    grid-column: auto;
+  }
+
+  .emitter-photo {
+    height: 340px;
+  }
+
+  .trend-photo {
+    display: block;
+    height: 340px;
+  }
+
+  .flourish-embed {
+    min-height: 340px;
+  }
+
+  .chart-card {
+    padding: 8px;
+  }
+
+  .insight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insight-card {
+    padding: 23px;
+  }
+
+  .landscape-strip {
+    height: 125px;
+  }
+
+  .source-box {
+    padding: 20px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">
+        <span class="logo-mark">◆</span> CARBON ATLAS
+      </a>
+
+      <div class="nav-links">
+        <a href="#home">Overview</a>
+        <a href="#global-map">Global Map</a>
+        <a href="#top-emitters">Top 10 Emitters</a>
+        <a href="#trends">Trends</a>
+        <a href="#sources">Sources</a>
+      </div>
+
+      <div class="nav-spacer"></div>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="eyebrow">A DATA STORY · 2025</span>
+
+        <h1>The Carbon<br>Footprint</h1>
+
+        <p class="hero-subtitle">
+          Understanding the world through CO₂ emissions
+        </p>
+
+        <p class="hero-description">
+          A visual exploration of global carbon dioxide
+          emissions — who emits the most, how countries
+          compare, and how emissions have changed over time.
+        </p>
+
+        <a href="#global-map" class="button">Explore the Data ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTICS -->
+
+  <section class="container">
+    <div class="numbers">
+      <div class="number-card">
+        <strong>2025</strong>
+        <span>Latest data year in this project</span>
+      </div>
+
+      <div class="number-card">
+        <strong>10</strong>
+        <span>Countries with the highest emissions</span>
+      </div>
+
+      <div class="number-card">
+        <strong>6</strong>
+        <span>Countries compared over time</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL MAP -->
+
+  <section class="section" id="global-map">
+    <div class="container">
+      <div class="map-layout">
+
+        <div>
+          <p class="small-label">01 / Global Distribution</p>
+
+          <h2 class="section-heading">The Global Picture</h2>
+
+          <p class="section-description">
+            CO₂ emissions vary greatly across countries,
+            with the highest levels concentrated in a few
+            large economies.
+          </p>
+
+          <p class="section-description">
+            This interactive map shows annual carbon dioxide
+            emissions around the world in 2025. Explore the
+            map to compare countries and understand how
+            emissions are distributed across the globe.
+          </p>
+
+          <div class="photo-frame map-photo">
+            <img
+              src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1000&q=85"
+              alt="Industrial facilities and emissions"
+              loading="lazy">
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="flourish-embed flourish-map"
+               data-src="visualisation/31211546">
+            <noscript>
+              <img
+                src="https://public.flourish.studio/visualisation/31211546/thumbnail"
+                width="100%"
+                alt="World map showing annual CO2 emissions">
+            </noscript>
+          </div>
+
+          <span class="chart-credit">
+            Interactive visualization by
+            <a href="https://flourish.studio/" target="_blank">Flourish</a>
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP 10 EMITTERS -->
+
+  <section class="section" id="top-emitters">
+    <div class="container">
+      <div class="emitters-layout">
+
+        <div class="photo-frame">
+          <img
+            class="emitter-photo"
+            src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1400&q=90"
+            alt="Power generation infrastructure and industrial energy"
+            loading="lazy">
+          <span class="image-caption">
+            Energy production and industrial emissions
+          </span>
+        </div>
+
+        <div class="emitters-text">
+          <p class="small-label">02 / Country Ranking</p>
+
+          <h2 class="section-heading">The Biggest Emitters</h2>
+
+          <p class="section-description">
+            A small number of countries account for a
+            substantial share of global CO₂ emissions.
+            In 2025, China ranked first, followed by
+            the United States and India.
+          </p>
+
+          <p class="section-description">
+            This ranking compares the ten countries
+            with the highest annual territorial CO₂ emissions.
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <div class="flourish-embed flourish-chart"
+               data-src="visualisation/31211186">
+            <noscript>
+              <img
+                src="https://public.flourish.studio/visualisation/31211186/thumbnail"
+                width="100%"
+                alt="Top ten countries by CO2 emissions">
+            </noscript>
+          </div>
+
+          <span class="chart-credit">
+            Interactive visualization by
+            <a href="https://flourish.studio/" target="_blank">Flourish</a>
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORICAL TRENDS -->
+
+  <section class="section" id="trends">
+    <div class="container">
+      <div class="trend-layout">
+
+        <div>
+          <p class="small-label">03 / Historical Trends</p>
+
+          <h2 class="section-heading">A Changing Trend</h2>
+
+          <p class="section-description">
+            CO₂ emissions have changed significantly
+            over the past 25 years. Different countries
+            show different patterns of growth, decline
+            and relative stability.
+          </p>
+
+          <p class="section-description">
+            This chart follows six countries and compares
+            their annual emissions from 2000 to 2025.
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <div class="flourish-embed flourish-chart"
+               data-src="visualisation/31211651">
+            <noscript>
+              <img
+                src="https://public.flourish.studio/visualisation/31211651/thumbnail"
+                width="100%"
+                alt="Historical CO2 emissions trends in six countries">
+            </noscript>
+          </div>
+
+          <span class="chart-credit">
+            Interactive visualization by
+            <a href="https://flourish.studio/" target="_blank">Flourish</a>
+          </span>
+        </div>
+
+        <div class="photo-frame">
+          <img
+            class="trend-photo"
+            src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=90"
+            alt="Dramatic snow-covered mountain landscape"
+            loading="lazy">
+          <span class="image-caption">
+            A changing natural environment
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DECORATIVE LANDSCAPE -->
+
+  <div class="landscape-strip"></div>
+
+  <!-- KEY INSIGHTS -->
+
+  <section class="insight">
+    <div class="container">
+
+      <div class="insight-header">
+        <p class="small-label">Key Takeaways</p>
+
+        <h2 class="section-heading">What the Data Tells Us</h2>
+
+        <p class="section-description">
+          The three visualizations reveal different
+          dimensions of the global CO₂ emissions picture.
+        </p>
+      </div>
+
+      <div class="insight-grid">
+
+        <div class="insight-card">
+          <span class="insight-number">01 / THE WORLD</span>
+          <h3>Global Differences</h3>
+          <p>
+            Emissions are not distributed equally.
+            The world map highlights the differences
+            between countries and regions.
+          </p>
+        </div>
+
+        <div class="insight-card">
+          <span class="insight-number">02 / THE RANKING</span>
+          <h3>Unequal Contributions</h3>
+          <p>
+            The top ten ranking shows how strongly
+            annual emissions vary among the world's
+            largest emitting countries.
+          </p>
+        </div>
+
+        <div class="insight-card">
+          <span class="insight-number">03 / THE TIMELINE</span>
+          <h3>Changing Patterns</h3>
+          <p>
+            Historical trends reveal how national
+            emissions have evolved over the last
+            25 years.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+
+  <section class="sources" id="sources">
+    <div class="container">
+
+      <p class="small-label">Research & Methodology</p>
+
+      <h2 class="section-heading">Data Sources</h2>
+
+      <p class="section-description">
+        This project is based on publicly available
+        environmental data and interactive visualizations.
+      </p>
+
+      <div class="source-box">
+
+        <p>
+          <strong>Primary data source:</strong>
+          Global Carbon Budget (2026), with major
+          processing by Our World in Data.
+        </p>
+
+        <p>
+          <strong>Dataset:</strong>
+          Annual CO₂ emissions per country.
+        </p>
+
+        <p>
+          <strong>Data period:</strong>
+          2025 for the global map and top ten ranking;
+          2000–2025 for the historical comparison.
+        </p>
+
+        <p>
+          <strong>Methodology:</strong>
+          Annual territorial carbon dioxide emissions,
+          excluding emissions from land-use change.
+        </p>
+
+        <p>
+          <strong>Original dataset:</strong>
+          <a
+            href="https://ourworldindata.org/grapher/annual-co2-emissions-per-country?tab=discrete-bar&time=latest"
+            target="_blank"
+            rel="noopener noreferrer">
+            Our World in Data — Annual CO₂ emissions per country
+          </a>
+        </p>
+
+        <p>
+          <strong>Interactive visualizations:</strong>
+          Created using
+          <a href="https://flourish.studio/" target="_blank">Flourish</a>.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+
+      <div>
+        <div class="footer-logo">CARBON ATLAS</div>
+        <p>Understanding global CO₂ emissions through data.</p>
+        <a href="#home" class="back-top">BACK TO TOP ↑</a>
+      </div>
+
+      <p>
+        Data: Global Carbon Budget (2026) · Our World in Data
+        <br>
+        Territorial CO₂ emissions, excluding land-use change.
+      </p>
+
+    </div>
+  </div>
+</footer>
+
+<!-- FLOURISH EMBED SCRIPT -->
+
+<script src="https://public.flourish.studio/resources/embed.js"></script>
+
+</body>
+</html>
